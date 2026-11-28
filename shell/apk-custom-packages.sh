@@ -191,30 +191,29 @@
 #CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-wifischedule-zh-cn"
 #CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-xinetd-zh-cn"
 #CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-xlnetacc-zh-cn"
-#DDNS和NPS以及硬盘管理
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-ddns-zh-cn"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-nps-zh-cn"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-diskman-zh-cn"
+
+#安装的插件=====================================================================================//////////
+# 新增Run安装器 用于快速安装makeself打包的run文件 目前和quickfile的nginx配置冲突 请勿同时集成quickfile
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-run"
+# 首页和网络向导
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-quickstart-zh-cn"
+# 去广告adghome
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-adguardhome"
+# passwall及依赖，带负载均衡，透明代理，以及RUST-plugin的节点支持
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES geoview xray-core sing-box hysteria luci-i18n-passwall-zh-cn"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-haproxy-tcp-zh-cn"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES kmod-nft-socket kmod-nft-tproxy"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES shadowsocks-rust-sslocal v2ray-plugin xray-plugin"
 # 分区扩容 by sirpdboy 
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-partexp luci-i18n-partexp-zh-cn"
-# 流量监控 by timsaya
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES bandix luci-app-bandix luci-i18n-bandix-zh-cn"
-#SmartDNS
+# 任务设置
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-taskplan luci-i18n-taskplan-zh-cn"
+# Bandix流量监控 by timsaya
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-app-bandix luci-i18n-bandix-zh-cn"
+
+#===========================以下imm仓库内的软件==============================↓
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-ddns-zh-cn"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-diskman-zh-cn"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-nps-zh-cn"
 CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-smartdns-zh-cn"
-# PassWall 相关
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES geoview xray-core sing-box hysteria luci-i18n-passwall-zh-cn"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES haproxy"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES chinadns-ng dns2socks ipt2socks microsocks tcping"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES v2ray-geoip v2ray-geosite"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES kmod-nft-tproxy kmod-nft-socket"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES curl ip-full resolveip unzip coreutils coreutils-base64 coreutils-nohup"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-compat luci-lib-jsonc dnsmasq-full"
-# 广告拦截库 AdGuardHome
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES adguardhome luci-app-adguardhome"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES ca-bundle ca-certificates"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES curl wget-ssl"
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-compat"          # 很多版本需要
-# 可选但推荐（用于核心压缩/更新）
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES xz"
-# 局域网服务发现与多播 DNS（支持 Apple 设备跨网段发现/AirPrint/HomeBridge 等）
-CUSTOM_PACKAGES="$CUSTOM_PACKAGES avahi-dbus-daemon dbus"
+CUSTOM_PACKAGES="$CUSTOM_PACKAGES luci-i18n-ttyd-zh-cn"
